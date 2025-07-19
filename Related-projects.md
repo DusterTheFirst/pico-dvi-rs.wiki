@@ -18,6 +18,12 @@ See [rp2350pc](https://github.com/paulscottrobson/rp2350pc) for an ambitious sup
 
 There are a number of versions of InfoNES for Pico, of which [pico-infonesPlus](https://github.com/fhoedemakers/pico-infonesPlus) is the most feature-packed. This codebase is especially notable for its support of HDMI audio through data islands. However, the codebase seems to be PIO-based rather than HSTX.
 
+## Adafruit-DVI-HSTX
+
+[Adafruit-DVI-HSTX](https://github.com/adafruit/Adafruit-DVI-HSTX) is a library packaged for Arduino that drives HSTX in a variety of modes including text and framebuffer. There is some rendering to line buffers in the DMA handler, including pixel doubling (in software) and palette lookup. These are all implemented in C++.
+
+It should not be necessary to do pixel doubling in software, as it can be done using a combination of configuring DMA for 8 or 16 bit transfers, and using the `ENC_N_SHIFTS` feature in HSTX setup. See [forum thread](https://forums.raspberrypi.com/viewtopic.php?t=389414) for more details, and also refer to rp2350pc code, which does this efficiently.
+
 ## CircuitPython
 
 [CircuitPython](https://github.com/adafruit/circuitpython) is a beginner-friendly Python variant with support for DVI and many other peripherals. See [Framebuffer_RP2350.c](https://github.com/adafruit/circuitpython/blob/3512e668913437482dba78c23a920fc76b96457a/ports/raspberrypi/common-hal/picodvi/Framebuffer_RP2350.c) in particular for the framebuffer-based DVI implementation.
